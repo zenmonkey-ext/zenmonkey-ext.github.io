@@ -1,9 +1,9 @@
 ---
 title: Zenmonkey
-description: A clean, local-first Manifest V3 userscript manager for Firefox and Chrome.
+description: Run and manage userscripts in Firefox and Chrome.
 template: splash
 hero:
-  tagline: A clean, local-first Manifest V3 userscript manager built on browser.userScripts, with a CodeMirror 6 editor, 27+ GM / window APIs, and granular permission controls.
+  tagline: A Manifest V3 userscript manager for Firefox and Chrome. Write scripts in the built-in editor, install .user.js files, and control which APIs and sites they can access.
   image:
     file: ../../assets/icon-128.png
   actions:
@@ -13,7 +13,7 @@ hero:
     - text: API Reference
       link: /api/gm-apis/
       variant: secondary
-    - text: Types Reference
+    - text: Types
       link: /types/readme/
       variant: minimal
 ---
@@ -22,10 +22,10 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 
 ```js title="example.user.js"
 // ==UserScript==
-// @name         Zenmonkey Quick Example
+// @name         Visit Counter
 // @namespace    https://zenmonkey-ext.github.io/
 // @version      1.0.0
-// @description  Highlight links and persist visit count
+// @description  Count visits to example.com and underline links
 // @match        https://example.com/*
 // @grant        GM.getValue
 // @grant        GM.setValue
@@ -41,16 +41,16 @@ console.log(`Visited ${visits} time(s)`);
 ```
 
 <CardGrid stagger>
-  <Card title="MV3 UserScripts Engine" icon="rocket">
-    Runs scripts in isolated `MAIN` or `USER_SCRIPT` worlds with port-backed IPC for storage, XHR, downloads, cookies, and notifications.
+  <Card title="Built-in Editor" icon="pencil">
+    Syntax highlighting for `==UserScript==` headers, lint warnings for malformed tags, autocomplete for `GM_*` APIs, and custom editor settings.
   </Card>
-  <Card title="CodeMirror 6 Editor" icon="pencil">
-    Metadata highlighting, directive linting, `GM_*` autocompletion, customizable template placeholders, and custom CSS support.
+  <Card title="GM_* and GM.* APIs" icon="rocket">
+    Use classic `GM_*` functions or Promise-based `GM.*` methods for storage, cross-origin requests, downloads, cookies, notifications, tabs, menus, and styles.
   </Card>
-  <Card title="Granular Safety Controls" icon="approve-check">
-    Global URL Blacklist via match patterns, per-API GM permission switches, 7-day Trash retention, JSON backup/restore, and optional local logs.
+  <Card title="Site and API Controls" icon="approve-check">
+    Block all scripts on specific sites with a global blacklist, turn off individual `GM_*` APIs, and export backups as JSON.
   </Card>
-  <Card title="TypeScript Types & Hover" icon="document">
-    Hover any `GM_*`, `GM.*`, `window.*`, or `@directive` token inside code blocks above for inline TypeScript signatures linked straight to `/types/`.
+  <Card title="Hover Type Info" icon="document">
+    Hover over any `GM_*`, `GM.*`, `window.*`, or `@directive` token in these code examples to see its signature and open the full entry in `/types/`.
   </Card>
 </CardGrid>

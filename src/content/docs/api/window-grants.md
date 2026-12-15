@@ -1,16 +1,16 @@
 ---
 title: window.* & unsafeWindow
-description: Special window-level grants for accessing page context, controlling tabs, and listening to SPA URL changes.
+description: Window-level grants for accessing the page context, controlling the current tab, and tracking URL changes.
 ---
 
 ## `unsafeWindow`
 
-When `@grant unsafeWindow` is declared, `unsafeWindow` exposes the underlying page `window` object (using `window.wrappedJSObject` on Firefox when available).
+Grant `unsafeWindow` when your script runs in an isolated context and needs direct access to variables or functions defined by the page.
 
-## `window.close` & `window.focus`
+## `window.close` and `window.focus`
 
-- **`@grant window.close`** — Allows `window.close()` to close the script's current tab via `browser.tabs.remove`, even if the tab was not opened by JavaScript.
-- **`@grant window.focus`** — Allows `window.focus()` to activate the tab and focus its browser window.
+- **`@grant window.close`**: Lets `window.close()` close the current tab even if JavaScript did not open it.
+- **`@grant window.focus`**: Lets `window.focus()` switch to the script's tab and bring its browser window to the front.
 
 ```js title="window-tab-control.user.js"
 // ==UserScript==
@@ -26,7 +26,7 @@ setTimeout(() => window.close(), 3000);
 
 ## `window.onurlchange`
 
-When `@grant window.onurlchange` is declared, Zenmonkey initializes `window.onurlchange = null` and monitors `popstate`, `hashchange`, and `tabs.onUpdated` URL transitions.
+Grant `window.onurlchange` to detect URL changes in single-page apps (such as YouTube or GitHub) without reloading the page. When granted, `window.onurlchange` starts as `null` so you can check for support, and Zenmonkey fires both `window.onurlchange` and the `"urlchange"` event on navigation.
 
 ```js title="spa-urlchange.user.js"
 // ==UserScript==

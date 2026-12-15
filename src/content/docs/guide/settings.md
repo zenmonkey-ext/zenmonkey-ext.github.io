@@ -1,24 +1,28 @@
 ---
 title: Settings & Permissions
-description: Configure global runtime behavior, API permissions, editor appearance, logs, and backups.
+description: Manage API permissions, the global blacklist, updates, logs, editor options, and backups.
 ---
 
 ## GM API Permissions
 
-Each `GM_*` / `GM.*` / `window.*` API can be enabled or disabled globally under **Settings → GM API Permissions**. Disabled APIs are omitted from script wrapper bindings and blocked at the background IPC boundary.
+In **Settings → GM API Permissions**, you can turn individual `GM_*`, `GM.*`, or `window.*` APIs on or off for all scripts. If you turn an API off, scripts will not receive it and calls to it will be blocked.
 
-## Cookies & Download Mode
+## Cookies and Downloads
 
-- **Allow `httpOnly` cookies**: Opt-in toggle controlling whether `GM_cookie` can read or set `httpOnly` cookies.
-- **Download mode**: Choose `browser` (`browser.downloads` API) or `native` (XHR + Blob fallback).
+- **Allow `httpOnly` cookies**: Off by default. Turn this on only if a script you trust needs `GM_cookie` access to `httpOnly` cookies.
+- **Download mode**: Choose how `GM_download` saves files: `browser` uses the browser's download manager, while `native` downloads the file in memory first before saving.
 
-## Logs Tab
+## Script Updates
 
-Diagnostic logging is **disabled by default**. When enabled in the Dashboard **Logs** tab, Zenmonkey records structured events from `worker`, `relay`, `runtime`, and `updater` (capped at 250 local entries).
+Choose whether Zenmonkey checks `@updateURL` and `@downloadURL` daily or only when you trigger a manual check. You can also limit update checks to enabled scripts.
 
-## CodeMirror JSON & Custom CSS
+## Logs
 
-Customize editor behavior via JSON and inject custom CSS into Dashboard and Popup:
+Logging is off by default. Turn it on in the **Logs** tab when troubleshooting a script. Logs stay local in your browser and keep the most recent 250 entries.
+
+## Editor and Appearance
+
+You can pick light, dark, or system theme, choose one of five color palettes, customize editor behavior via JSON, and add custom CSS for the dashboard and popup.
 
 ```json title="codemirror-settings.json"
 {
@@ -32,6 +36,6 @@ Customize editor behavior via JSON and inject custom CSS into Dashboard and Popu
 }
 ```
 
-## Backup & Restore
+## Backup and Restore
 
-Export all scripts, per-script options/overrides, and UI settings to a timestamped JSON file, and restore them at any time.
+Use **Export backup** to save all installed scripts, per-script settings, and extension preferences to a JSON file. Use **Import backup** to restore them later.

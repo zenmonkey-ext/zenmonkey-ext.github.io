@@ -1,9 +1,9 @@
 ---
 title: Metadata Block
-description: Reference for all ==UserScript== metadata directives supported by Zenmonkey.
+description: Reference for ==UserScript== header directives in Zenmonkey.
 ---
 
-Directives inside `// ==UserScript==` ... `// ==/UserScript==` control script identity, URL matching, execution timing, and granted APIs.
+Every userscript starts with a metadata block between `// ==UserScript==` and `// ==/UserScript==`. These directives set the script's name, matching rules, timing, and requested APIs.
 
 ```js title="full-header.user.js"
 // ==UserScript==
@@ -12,7 +12,7 @@ Directives inside `// ==UserScript==` ... `// ==/UserScript==` control script id
 // @namespace    https://zenmonkey-ext.github.io/
 // @version      1.2.0
 // @description  Adds quick filters and keyboard shortcuts
-// @author       hdyzen
+// @author       you
 // @icon         https://github.githubassets.com/favicons/favicon.png
 // @match        https://github.com/*/*/issues*
 // @exclude-match https://github.com/settings/*
@@ -27,32 +27,32 @@ Directives inside `// ==UserScript==` ... `// ==/UserScript==` control script id
 // ==/UserScript==
 ```
 
-## Identity & Localization
+## Identity and Localization
 
-| Directive | Type | Description |
+| Directive | Cardinality | Purpose |
 | :--- | :--- | :--- |
-| `@name` | Single | Display name in Dashboard, Popup, and `GM_info.script.name`. |
-| `@namespace` | Single | Namespace URI paired with `@name` to uniquely identify a script. |
-| `@version` | Single | Semver version string used by the updater (e.g. `1.0.0`). |
-| `@description` | Single | Short summary shown in Library and Installer. |
-| `@author` | Single | Author name or handle. |
-| `@icon` | Single | HTTP(S) URL or base64 Data URI displayed as the script icon. |
+| `@name` | Single | Display name shown in the dashboard, popup, and `GM_info.script.name`. |
+| `@namespace` | Single | Namespace URI paired with `@name` to identify the script. |
+| `@version` | Single | Semver version string used when checking for updates (for example `1.0.0`). |
+| `@description` | Single | Short summary shown in the script list and installer. |
+| `@author` | Single | Script author name or handle. |
+| `@icon` | Single | HTTP(S) URL or base64 data URI for the script icon. |
 
-Localized variants such as `@name:pt-BR` or `@description:es` are parsed into `metadata.localized`.
+Add a locale suffix like `@name:pt-BR` or `@description:es` to provide translated values.
 
-## Execution Timing & World
+## Timing, Context, and Permissions
 
-| Directive | Values / Default | Description |
+| Directive | Values / Default | Purpose |
 | :--- | :--- | :--- |
-| `@run-at` | `document-start`, `document-end` (default), `document-idle` | Controls when the script is injected relative to DOM loading. |
-| `@inject-into` | `page` (default), `auto`, `content`, `userscript` | `page` / `auto` run in `MAIN` world; `content` / `userscript` run in `USER_SCRIPT` world. |
-| `@noframes` | Flag | Prevents execution inside `<iframe>` elements. |
-| `@grant` | `none` or API name | Grants access to `GM_*`, `GM.*`, `unsafeWindow`, or `window.*` APIs. |
+| `@run-at` | `document-start`, `document-end` (default), `document-idle` | When the script runs relative to page loading. |
+| `@inject-into` | `page` (default), `auto`, `content`, `userscript` | Run in the page context (`page` / `auto`) or in an isolated context (`content` / `userscript`). |
+| `@noframes` | Flag | Skip iframes and run only in the top-level document. |
+| `@grant` | `none` or an API name | Declare which `GM_*`, `GM.*`, `unsafeWindow`, or `window.*` APIs the script uses. |
 
 ## Wrapper Directives
 
-- **`@unwrap`** (Flag) — Injects the script body without an inner closure wrapper. When combined with `@grant none` (and no `GM_info`), no outer wrapper is emitted at all.
-- **`@top-level-await`** (Flag) — Wraps the script in an `async` function so top-level `await` expressions are valid even without granted APIs.
+- **`@unwrap`** (Flag): Injects the script body without wrapping it in a function closure. With `@grant none` and no `GM_info`, the script runs directly at top level.
+- **`@top-level-await`** (Flag): Allows `await` at the top level of your script even when `@grant none` is set.
 
 ```js title="top-level-await.user.js"
 // ==UserScript==
@@ -66,16 +66,17 @@ const res = await fetch("https://example.com/data.json");
 console.log(res.status);
 ```
 
-## External Assets (`@require` & `@resource`)
+## External Files
 
-- **`@require <url>`** — Downloads, caches, and prepends external JavaScript libraries before your script runs.
-- **`@resource <name> <url>`** — Pre-fetches named assets accessible via `GM_getResourceText(name)` and `GM_getResourceURL(name)`.
+- **`@require <url>`**: Loads an external JavaScript file before your script runs. You can declare `@require` more than once.
+- **`@resource <name> <url>`**: Preloads a named external file so your script can read it with `GM_getResourceText(name)` or `GM_getResourceURL(name)`.
 
-## Updates, Links & Metadata
+## Updates and Links
 
-| Directive | Type | Description |
+| Directive | Cardinality | Purpose |
 | :--- | :--- | :--- |
-| `@updateURL`, `@downloadURL` | Single | URLs checked during manual or daily automatic updates. |
-| `@supportURL`, `@homepageURL`, `@homepage` | Single | Informational URLs exposed in `GM_info` and Installer. |
-| `@connect` | Many | Declared domains for `GM_xmlhttpRequest` / `GM_download`. |
-| `@tag`, `@antifeature`, `@compatible` | Many | Optional categorization and compatibility tags. |
+| `@updateURL` | Single | URL checked for newer script versions. |
+| `@downloadURL` | Single | URL fetched when downloading an update. |
+| `@supportURL`, `@homepageURL`, `@homepage` | Single | Links shown in the installer and script metadata. |
+| `@connect` | Many | Domains the script plans to request via `GM_xmlhttpRequest` or `GM_download`. |
+| `@tag`, `@antifeature`, `@compatible` | Many | Optional tags and compatibility notes. |

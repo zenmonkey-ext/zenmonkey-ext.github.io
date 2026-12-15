@@ -1,13 +1,13 @@
 ---
 title: GM_* & GM.* APIs
-description: Reference for classic GM_* and Promise-based GM.* APIs supported by Zenmonkey.
+description: Reference for GM_* functions and Promise-based GM.* methods available to userscripts in Zenmonkey.
 ---
 
-Declare required APIs via `@grant`. Hover any API name inside the code blocks below for its inline TypeScript signature and link to [`/types/`](/types/readme/).
+Request the APIs your script needs with `@grant`. You can use classic `GM_*` functions or Promise-based `GM.*` methods (or `@grant GM` for the full namespace). Hover over any API name in the code examples below to check its signature and jump to [`/types/`](/types/readme/).
 
-## Info & Logging
+## Info and Logging
 
-`GM_info` is available even with `@grant none` (unless disabled in Settings).
+`GM_info` is available even with `@grant none` unless you disable it in Settings. It gives you the script's metadata, version, platform details, and raw header text.
 
 ```js title="info-and-log.user.js"
 // ==UserScript==
@@ -19,9 +19,9 @@ Declare required APIs via `@grant`. Hover any API name inside the code blocks be
 GM_log("Running:", GM_info.script.name, "v" + GM_info.script.version);
 ```
 
-## Storage & Change Listeners
+## Storage and Change Listeners
 
-Values are persisted in `browser.storage.local` per script and synchronized across tabs.
+Each script has its own persistent key-value store. Stored values sync across open tabs, and `GM_addValueChangeListener` notifies your script whenever a key changes.
 
 ```js title="storage-demo.user.js"
 // ==UserScript==
@@ -40,9 +40,9 @@ const current = await GM.getValue("theme", "moss");
 await GM.setValue("theme", current);
 ```
 
-## Network (`GM_xmlhttpRequest` & `GM_download`)
+## Network (`GM_xmlhttpRequest` and `GM_download`)
 
-Perform cross-origin HTTP requests bypassing page CORS, with support for `method`, `headers`, `data`, `responseType`, `timeout`, and abort handles.
+`GM_xmlhttpRequest` makes cross-origin HTTP requests with custom headers, timeouts, response types (`text`, `json`, `blob`, `arraybuffer`, `document`), and an `abort()` handle. `GM_download` saves a remote file to the user's downloads folder.
 
 ```js title="xhr-demo.user.js"
 // ==UserScript==
@@ -64,9 +64,9 @@ GM_xmlhttpRequest({
 });
 ```
 
-## DOM & Styling (`GM_addStyle` & `GM_addElement`)
+## Styles and Elements (`GM_addStyle` and `GM_addElement`)
 
-Pass `{ origin: "USER" }` or `{ origin: "AUTHOR" }` to `GM_addStyle` to inject via `browser.scripting.insertCSS` and receive an idempotent `remove()` handle.
+`GM_addStyle` injects CSS into the page. Pass `{ origin: "USER" }` or `{ origin: "AUTHOR" }` when you want browser-level stylesheet injection with a `remove()` handle. `GM_addElement` creates and appends DOM elements even on pages with strict CSP rules.
 
 ```js title="dom-style.user.js"
 // ==UserScript==
@@ -81,7 +81,9 @@ GM_addElement(document.body, "div", { class: "zm-banner", textContent: "Zenmonke
 // Later: sheet.remove();
 ```
 
-## Tabs & Notifications
+## Tabs and Notifications
+
+`GM_openInTab` opens a new tab and returns a handle with `close()`, `closed`, and `onclose`. `GM_notification` displays a desktop notification with optional `onclick` and `ondone` callbacks.
 
 ```js title="tabs-notify.user.js"
 // ==UserScript==
@@ -99,9 +101,11 @@ tab.onclose = () => {
 
 ## Cookies (`GM_cookie`)
 
-Supports both callbacks and Promises (`GM.cookie.list(...)`, `set(...)`, `delete(...)`). Access to `httpOnly` cookies requires enabling the toggle in **Dashboard → Settings**.
+Use `GM_cookie.list`, `GM_cookie.set`, and `GM_cookie.delete` (or `GM.cookie.*`) with either callbacks or Promises. Reading or writing `httpOnly` cookies requires turning on **Allow `httpOnly` cookies** in Settings.
 
-## Menu Commands & Clipboard
+## Menu Commands and Clipboard
+
+Register popup actions with `GM_registerMenuCommand` and remove them with `GM_unregisterMenuCommand`. Write text or typed data to the clipboard with `GM_setClipboard`.
 
 ```js title="menu-clipboard.user.js"
 // ==UserScript==
@@ -118,4 +122,4 @@ GM_registerMenuCommand("Copy Page URL", () => {
 
 ## Resources (`@resource`)
 
-Read pre-fetched assets declared with `@resource name url` using `GM_getResourceText(name)` or `GM_getResourceURL(name, isBlobUrl?)`.
+After declaring `@resource name url` in the header, read the file contents with `GM_getResourceText(name)` or get a data/blob URL with `GM_getResourceURL(name, isBlobUrl?)`.
