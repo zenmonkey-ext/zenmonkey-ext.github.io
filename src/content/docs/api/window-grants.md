@@ -7,6 +7,17 @@ description: Window-level grants for accessing the page context, controlling the
 
 Grant `unsafeWindow` when your script runs in an isolated context and needs direct access to variables or functions defined by the page.
 
+```js title="unsafe-window.user.js"
+// ==UserScript==
+// @name         unsafeWindow Demo
+// @match        https://example.com/*
+// @inject-into  userscript
+// @grant        unsafeWindow
+// ==/UserScript==
+
+console.log("Page config:", unsafeWindow.__APP_CONFIG__);
+```
+
 ## `window.close`
 
 Allows `window.close()` to close the script's current tab even if JavaScript did not open it.

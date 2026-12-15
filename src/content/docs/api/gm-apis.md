@@ -70,9 +70,32 @@ await GM.setValues({ count: 2, enabled: true });
 
 Removes one or more keys from the script's store. Also available as `GM.deleteValue` and `GM.deleteValues`.
 
+```js title="gm-delete-value.user.js"
+// ==UserScript==
+// @name         GM_deleteValue Demo
+// @match        https://example.com/*
+// @grant        GM.deleteValue
+// @grant        GM.deleteValues
+// ==/UserScript==
+
+await GM.deleteValue("tempToken");
+await GM.deleteValues(["cacheA", "cacheB"]);
+```
+
 ## `GM_listValues`
 
 Returns an array with every key currently saved for the script. Also available as `GM.listValues`.
+
+```js title="gm-list-values.user.js"
+// ==UserScript==
+// @name         GM_listValues Demo
+// @match        https://example.com/*
+// @grant        GM.listValues
+// ==/UserScript==
+
+const keys = await GM.listValues();
+console.log("Stored keys:", keys);
+```
 
 ## `GM_addValueChangeListener`
 
@@ -95,6 +118,20 @@ const id = GM_addValueChangeListener("theme", (name, oldVal, newVal, remote) => 
 ## `GM_removeValueChangeListener`
 
 Stops a listener returned by `GM_addValueChangeListener`. Also available as `GM.removeValueChangeListener`.
+
+```js title="gm-remove-listener.user.js"
+// ==UserScript==
+// @name         Remove Value Listener
+// @match        https://example.com/*
+// @grant        GM_addValueChangeListener
+// @grant        GM_removeValueChangeListener
+// ==/UserScript==
+
+const listenerId = GM_addValueChangeListener("count", (_name, _old, next) => {
+    console.log("Updated:", next);
+    GM_removeValueChangeListener(listenerId);
+});
+```
 
 ## `GM_xmlhttpRequest`
 
@@ -123,6 +160,21 @@ GM_xmlhttpRequest({
 ## `GM_download`
 
 Downloads a remote file to the user's downloads folder. Pass a URL and filename, or an options object with `url`, `name`, `headers`, `onload`, `onerror`, and `onprogress`. Also available as `GM.download`.
+
+```js title="gm-download.user.js"
+// ==UserScript==
+// @name         GM_download Demo
+// @match        https://example.com/*
+// @grant        GM_download
+// ==/UserScript==
+
+GM_download({
+    url: "https://example.com/report.csv",
+    name: "report.csv",
+    onload: () => console.log("Download complete"),
+    onerror: (err) => console.error("Download failed", err),
+});
+```
 
 ## `GM_addStyle`
 
@@ -190,6 +242,20 @@ GM_notification({
 
 Provides `GM_cookie.list`, `GM_cookie.set`, and `GM_cookie.delete` with callback or Promise support. Also available as `GM.cookie`. Access to `httpOnly` cookies requires turning on **Allow `httpOnly` cookies** in Settings.
 
+```js title="gm-cookie.user.js"
+// ==UserScript==
+// @name         GM_cookie Demo
+// @match        https://example.com/*
+// @grant        GM.cookie
+// ==/UserScript==
+
+const cookies = await GM.cookie.list({ url: location.href });
+console.log("Cookies:", cookies);
+
+await GM.cookie.set({ name: "zm_pref", value: "compact", url: location.href });
+await GM.cookie.delete({ name: "zm_pref", url: location.href });
+```
+
 ## `GM_registerMenuCommand`
 
 Adds a clickable item to the Zenmonkey popup menu for the current tab and returns its ID. Also available as `GM.registerMenuCommand`.
@@ -207,6 +273,20 @@ GM_registerMenuCommand("Say Hello", () => alert("Hello!"));
 ## `GM_unregisterMenuCommand`
 
 Removes a popup menu command by ID or caption. Also available as `GM.unregisterMenuCommand`.
+
+```js title="gm-unregister-menu.user.js"
+// ==UserScript==
+// @name         GM_unregisterMenuCommand Demo
+// @match        https://example.com/*
+// @grant        GM_registerMenuCommand
+// @grant        GM_unregisterMenuCommand
+// ==/UserScript==
+
+const commandId = GM_registerMenuCommand("Run once", () => {
+    console.log("Executed once");
+    GM_unregisterMenuCommand(commandId);
+});
+```
 
 ## `GM_setClipboard`
 
@@ -226,6 +306,32 @@ GM_setClipboard(location.href, "text/plain");
 
 Reads a preloaded `@resource name url` file as decoded UTF-8 text. Also available as `GM.getResourceText`.
 
+```js title="gm-resource-text.user.js"
+// ==UserScript==
+// @name         GM_getResourceText Demo
+// @match        https://example.com/*
+// @resource     customCss https://example.com/theme.css
+// @grant        GM_getResourceText
+// @grant        GM_addStyle
+// ==/UserScript==
+
+const css = GM_getResourceText("customCss");
+GM_addStyle(css);
+```
+
 ## `GM_getResourceURL`
 
 Returns a data URL or blob URL for a preloaded `@resource name url` file. Also available as `GM.getResourceURL`.
+
+```js title="gm-resource-url.user.js"
+// ==UserScript==
+// @name         GM_getResourceURL Demo
+// @match        https://example.com/*
+// @resource     logo https://example.com/logo.png
+// @grant        GM_getResourceURL
+// @grant        GM_addElement
+// ==/UserScript==
+
+const logoUrl = GM_getResourceURL("logo", true);
+GM_addElement(document.body, "img", { src: logoUrl, alt: "Logo" });
+```
