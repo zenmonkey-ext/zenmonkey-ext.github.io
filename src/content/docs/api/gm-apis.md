@@ -159,20 +159,20 @@ GM_xmlhttpRequest({
 
 ## `GM_download`
 
-Downloads a remote file to the user's downloads folder. Pass a URL and filename, or an options object with `url`, `name`, `headers`, `onload`, `onerror`, and `onprogress`. Also available as `GM.download`.
+Downloads a URL or `Blob` to the user's downloads folder. Supports callbacks (`onload`, `onerror`, `onprogress`, `onabort`, `ontimeout`), `saveAs`, `conflictAction`, `.abort()`, and `await`. Also available as `GM.download`.
 
 ```js title="gm-download.user.js"
 // ==UserScript==
 // @name         GM_download Demo
 // @match        https://example.com/*
-// @grant        GM_download
+// @grant        GM.download
 // ==/UserScript==
 
-GM_download({
-    url: "https://example.com/report.csv",
-    name: "report.csv",
-    onload: () => console.log("Download complete"),
-    onerror: (err) => console.error("Download failed", err),
+const blob = new Blob([JSON.stringify({ ok: true })], { type: "application/json" });
+await GM.download({
+    url: blob,
+    name: "export.json",
+    conflictAction: "uniquify",
 });
 ```
 
@@ -258,7 +258,7 @@ await GM.cookie.delete({ name: "zm_pref", url: location.href });
 
 ## `GM_registerMenuCommand`
 
-Adds a clickable item to the Zenmonkey popup menu for the current tab and returns its ID. Also available as `GM.registerMenuCommand`.
+Adds a clickable item to the Zenmonkey popup menu for the current tab and returns its ID. Calling it again with the same `options.id` updates the item in place (keeping its position and previous callback if `onClick` is omitted). Also available as `GM.registerMenuCommand`.
 
 ```js title="gm-menu-command.user.js"
 // ==UserScript==
@@ -267,7 +267,18 @@ Adds a clickable item to the Zenmonkey popup menu for the current tab and return
 // @grant        GM_registerMenuCommand
 // ==/UserScript==
 
-GM_registerMenuCommand("Say Hello", () => alert("Hello!"));
+let active = false;
+const render = () => {
+    GM_registerMenuCommand(
+        active ? "Disable helper" : "Enable helper",
+        () => {
+            active = !active;
+            render();
+        },
+        { id: "helper-toggle", autoClose: false },
+    );
+};
+render();
 ```
 
 ## `GM_unregisterMenuCommand`
@@ -290,16 +301,20 @@ const commandId = GM_registerMenuCommand("Run once", () => {
 
 ## `GM_setClipboard`
 
-Writes plain text or typed data (such as `text/html`) to the clipboard. Also available as `GM.setClipboard`.
+Writes plain text or typed data (such as `text/html`) to the clipboard and returns a Promise confirming success or failure. Accepts a MIME string or `{ type, mimetype, onSuccess, onError }`. Also available as `GM.setClipboard`.
 
 ```js title="gm-set-clipboard.user.js"
 // ==UserScript==
 // @name         GM_setClipboard Demo
 // @match        https://example.com/*
-// @grant        GM_setClipboard
+// @grant        GM.setClipboard
 // ==/UserScript==
 
-GM_setClipboard(location.href, "text/plain");
+await GM.setClipboard(location.href, {
+    type: "text/plain",
+    onSuccess: () => console.log("Copied!"),
+    onError: (err) => console.error("Copy failed:", err),
+});
 ```
 
 ## `GM_getResourceText`

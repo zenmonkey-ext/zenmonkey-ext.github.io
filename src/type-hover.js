@@ -194,16 +194,16 @@ const API_DOCS = {
         docPath: "types/interfaces/zmnotificationoptions/",
     },
     GM_setClipboard: {
-        sig: "function GM_setClipboard(data: string, mimeType?: string): void",
+        sig: "function GM_setClipboard(data: string, infoOrMimeType?: string | ZMClipboardOptions, cb?: () => void): Promise<void>",
         grant: "@grant GM_setClipboard",
-        desc: "Writes text or typed data to the system clipboard.",
-        docPath: "types/interfaces/zmnamespace/#setClipboard",
+        desc: "Writes text or typed data to the clipboard and returns a Promise confirming success.",
+        docPath: "types/interfaces/zmclipboardoptions/",
     },
     "GM.setClipboard": {
-        sig: "GM.setClipboard(data: string, mimeType?: string): Promise<void>",
+        sig: "GM.setClipboard(data: string, infoOrMimeType?: string | ZMClipboardOptions, cb?: () => void): Promise<void>",
         grant: "@grant GM.setClipboard",
-        desc: "Asynchronously writes data to the clipboard.",
-        docPath: "types/interfaces/zmnamespace/#setClipboard",
+        desc: "Writes data to the clipboard and resolves when confirmed.",
+        docPath: "types/interfaces/zmclipboardoptions/",
     },
     GM_xmlhttpRequest: {
         sig: "function GM_xmlhttpRequest<T = unknown>(details: ZMRequestDetails<T>): ZMRequestHandle",
@@ -218,15 +218,15 @@ const API_DOCS = {
         docPath: "types/interfaces/zmrequestdetails/",
     },
     GM_download: {
-        sig: "function GM_download(urlOrDetails: string | ZMDownloadDetails, name?: string): ZMRequestHandle",
+        sig: "function GM_download(urlOrDetails: string | Blob | ZMDownloadDetails, name?: string): ZMDownloadHandle",
         grant: "@grant GM_download",
-        desc: "Downloads a file via browser.downloads or XHR+Blob mode.",
+        desc: "Downloads a URL or Blob with both abort() and Promise awaiting.",
         docPath: "types/interfaces/zmdownloaddetails/",
     },
     "GM.download": {
-        sig: "GM.download(urlOrDetails: string | ZMDownloadDetails, name?: string): ZMRequestHandle",
+        sig: "GM.download(urlOrDetails: string | Blob | ZMDownloadDetails, name?: string): ZMDownloadHandle",
         grant: "@grant GM.download",
-        desc: "Downloads a file via browser.downloads or XHR+Blob mode.",
+        desc: "Downloads a URL or Blob with both abort() and Promise awaiting.",
         docPath: "types/interfaces/zmdownloaddetails/",
     },
     GM_cookie: {
