@@ -18,11 +18,12 @@ export default defineConfig({
             customCss: ["./src/styles/custom.css"],
             plugins: [
                 starlightTypeDoc({
-                    entryPoints: ["./src/types/index.d.ts"],
-                    tsconfig: "./src/types/tsconfig.json",
+                    entryPoints: ["./node_modules/@zenmonkey-ext/types/index.d.ts"],
+                    tsconfig: "./tsconfig.types.json",
                     output: "types",
                     typeDoc: {
                         plugin: ["./src/typedoc-interface-summary.mjs"],
+                        sourceLinkTemplate: "https://github.com/zenmonkey-ext/types/blob/main/index.d.ts#L{line}",
                     },
                     sidebar: {
                         label: "Types Reference",
