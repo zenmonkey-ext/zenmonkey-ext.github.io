@@ -12,11 +12,16 @@ Available even with `@grant none` unless disabled in Settings. Returns the scrip
 ```js title="gm-info.user.js"
 // ==UserScript==
 // @name         GM_info Demo
+// @version      1.0.0
 // @match        https://example.com/*
 // @grant        none
 // ==/UserScript==
 
-console.log(GM_info.script.name, GM_info.script.version, GM_info.platform.browserName);
+const { script, platform, scriptHandler, version } = GM_info;
+console.log(`${script.name} v${script.version}`);
+console.log(`Handler: ${scriptHandler} v${version}`);
+console.log(`Browser: ${platform.browserName} (${platform.os})`);
+console.log("Matched rules:", script.matches);
 ```
 
 ## `GM_log`
@@ -30,7 +35,8 @@ Prints arguments to the browser console and sends them to the Zenmonkey **Logs**
 // @grant        GM_log
 // ==/UserScript==
 
-GM_log("Loaded on", location.href);
+GM_log("Script started on", location.href);
+GM_log("Viewport:", { width: innerWidth, height: innerHeight });
 ```
 
 ## `GM_getValue` / `GM_getValues`
@@ -144,17 +150,29 @@ Makes cross-origin HTTP requests with custom headers, timeouts, response types (
 // @grant        GM_xmlhttpRequest
 // ==/UserScript==
 
-GM_xmlhttpRequest({
+const req = GM_xmlhttpRequest({
     method: "GET",
     url: "https://api.github.com/repos/zenmonkey-ext/zenmonkey",
+    headers: { Accept: "application/vnd.github+json" },
     responseType: "json",
+    timeout: 8000,
     onload(res) {
+        if (res.status !== 200) {
+            console.warn("Unexpected status:", res.status);
+            return;
+        }
         console.log("Stars:", res.response?.stargazers_count);
     },
+    ontimeout() {
+        console.warn("Request timed out");
+    },
     onerror(err) {
-        console.error("Request failed", err);
+        console.error("Request failed:", err.statusText);
     },
 });
+
+// Cancel if needed:
+// req.abort();
 ```
 
 ## `GM_download`
@@ -165,15 +183,27 @@ Downloads a URL or `Blob` to the user's downloads folder. `GM_download` uses cal
 // ==UserScript==
 // @name         GM_download Demo
 // @match        https://example.com/*
+// @grant        GM_download
 // @grant        GM.download
 // ==/UserScript==
 
-const blob = new Blob([JSON.stringify({ ok: true })], { type: "application/json" });
-await GM.download({
-    url: blob,
-    name: "export.json",
+// Legacy callback style (returns { abort() })
+const dl = GM_download({
+    url: "https://example.com/report.csv",
+    name: "report.csv",
+    saveAs: false,
     conflictAction: "uniquify",
+    onprogress: (e) => {
+        if (e.lengthComputable) console.log(`${Math.round((e.loaded / e.total) * 100)}%`);
+    },
+    onload: () => console.log("Download complete"),
+    onerror: (err) => console.error("Download failed:", err),
 });
+
+// Promise style with a Blob (GM.download)
+const blob = new Blob([JSON.stringify({ ok: true }, null, 2)], { type: "application/json" });
+await GM.download({ url: blob, name: "export.json", conflictAction: "uniquify" });
+// dl.abort();
 ```
 
 ## `GM_addStyle`
@@ -187,8 +217,13 @@ Injects CSS into the page. Pass `{ origin: "USER" }` or `{ origin: "AUTHOR" }` t
 // @grant        GM_addStyle
 // ==/UserScript==
 
-const sheet = GM_addStyle("body { accent-color: #4a6b53; }", { origin: "USER" });
-// Later: sheet.remove();
+const sheet = GM_addStyle(`
+    body { accent-color: #4a6b53; }
+    a:hover { text-decoration-thickness: 2px; }
+`, { origin: "USER" });
+
+// Remove the injected stylesheet later:
+setTimeout(() => sheet.remove(), 10000);
 ```
 
 ## `GM_addElement`
@@ -250,9 +285,16 @@ Provides `GM_cookie.list`, `GM_cookie.set`, and `GM_cookie.delete` with callback
 // ==/UserScript==
 
 const cookies = await GM.cookie.list({ url: location.href });
-console.log("Cookies:", cookies);
+console.log("Found", cookies.length, "cookie(s)");
 
-await GM.cookie.set({ name: "zm_pref", value: "compact", url: location.href });
+await GM.cookie.set({
+    name: "zm_pref",
+    value: "compact",
+    url: location.href,
+    path: "/",
+    sameSite: "lax",
+});
+
 await GM.cookie.delete({ name: "zm_pref", url: location.href });
 ```
 
@@ -307,14 +349,19 @@ Writes plain text or typed data (such as `text/html`) to the clipboard. Accepts 
 // ==UserScript==
 // @name         GM_setClipboard Demo
 // @match        https://example.com/*
+// @grant        GM_setClipboard
 // @grant        GM.setClipboard
 // ==/UserScript==
 
-await GM.setClipboard(location.href, {
+// Legacy callback style (returns undefined)
+GM_setClipboard(location.href, {
     type: "text/plain",
-    onSuccess: () => console.log("Copied!"),
+    onSuccess: () => console.log("Copied URL!"),
     onError: (err) => console.error("Copy failed:", err),
 });
+
+// Promise style (GM.setClipboard)
+await GM.setClipboard("<strong>Hello</strong>", "text/html");
 ```
 
 ## `GM_getResourceText`

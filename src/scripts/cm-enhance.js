@@ -35,7 +35,7 @@ function extractPreCode(pre) {
     if (!codeEl) return pre.textContent ?? "";
     const lines = codeEl.querySelectorAll(".ec-line .code");
     if (lines.length > 0) {
-        return [...lines].map((el) => el.textContent ?? "").join("\n");
+        return [...lines].map((el) => (el.textContent ?? "").replace(/\r?\n$/, "")).join("\n");
     }
     return codeEl.textContent ?? "";
 }
