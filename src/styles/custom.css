@@ -25,39 +25,66 @@
     --cm-bg: #141915;
     --cm-gutter: #111512;
 
-    /* CodeMirror syntax tokens (Dark) */
-    --syn-comment: #768579;
-    --syn-comment-doc: #87978a;
-    --syn-name: #ecf1ed;
-    --syn-var: #ecf1ed;
-    --syn-type: #7ec4cf;
-    --syn-tag: #8ec09a;
-    --syn-prop: #8ab4f8;
-    --syn-attr: #c792ea;
-    --syn-class: #7ec4cf;
-    --syn-label: #f0b67f;
-    --syn-namespace: #82aaff;
-    --syn-macro: #f78c6c;
-    --syn-literal: #f78c6c;
-    --syn-string: #98c379;
-    --syn-string-doc: #80cbc4;
-    --syn-number: #f09a65;
-    --syn-bool: #e06c75;
-    --syn-regexp: #f09a65;
-    --syn-escape: #e5c07b;
-    --syn-color: #98c379;
-    --syn-url: #82aaff;
-    --syn-keyword: #c792ea;
-    --syn-keyword-atom: #e06c75;
-    --syn-keyword-unit: #f09a65;
-    --syn-keyword-mod: #c792ea;
-    --syn-keyword-op: #c792ea;
-    --syn-operator: #adb9b0;
-    --syn-meta: #8ec09a;
-    --syn-meta-key: #7ec4cf;
-    --syn-meta-url: #82aaff;
-    --syn-meta-grant: #c792ea;
-    --syn-meta-enum: #f09a65;
+    /* CodeMirror native dark syntax tokens (Zenmonkey Moss) */
+    --syn-comment: #7f8374;
+    --syn-comment-doc: #929c85;
+    --syn-name: #eceae2;
+    --syn-var: #e4e2d9;
+    --syn-var-def: #f6f4ec;
+    --syn-var-local: #d3dacb;
+    --syn-var-const: #cfa2bf;
+    --syn-var-std: #7ec0d4;
+    --syn-var-special: #d9ad73;
+    --syn-fn: #78c2ab;
+    --syn-fn-def: #8dd6bf;
+    --syn-prop: #9eb5cc;
+    --syn-prop-def: #b6cce2;
+    --syn-type: #7cc5cc;
+    --syn-tag: #87c7aa;
+    --syn-attr: #c9ba77;
+    --syn-class: #82cbc5;
+    --syn-label: #cfb884;
+    --syn-namespace: #8fb5af;
+    --syn-macro: #d48ca1;
+    --syn-literal: #d8a373;
+    --syn-string: #ccb96a;
+    --syn-string-doc: #bfb375;
+    --syn-string-special: #df9f67;
+    --syn-number: #e39a72;
+    --syn-bool: #e58875;
+    --syn-regexp: #df8590;
+    --syn-escape: #ebb167;
+    --syn-color: #d696a6;
+    --syn-url: #86ba96;
+    --syn-keyword: #97b37c;
+    --syn-keyword-control: #88be8d;
+    --syn-keyword-def: #a5c287;
+    --syn-keyword-mod: #9ab086;
+    --syn-keyword-op: #7bb8ae;
+    --syn-keyword-atom: #e09367;
+    --syn-keyword-unit: #d6aa72;
+    --syn-keyword-module: #8ec098;
+    --syn-operator: #b6b1a3;
+    --syn-operator-deref: #a3b394;
+    --syn-operator-arith: #cfa882;
+    --syn-operator-logic: #82b8ad;
+    --syn-operator-bit: #b1a3cf;
+    --syn-operator-cmp: #9db88a;
+    --syn-punctuation: #969184;
+    --syn-bracket: #aba698;
+    --syn-content: #e0ddd3;
+    --syn-heading: #a5c287;
+    --syn-link: #86ba96;
+    --syn-inserted: #72c78a;
+    --syn-deleted: #e26e61;
+    --syn-changed: #dbb063;
+    --syn-invalid: #e26e61;
+    --syn-meta: #b0a788;
+    --syn-annotation: #9bb384;
+    --syn-meta-key: #7cc5cc;
+    --syn-meta-url: #86ba96;
+    --syn-meta-grant: #97b37c;
+    --syn-meta-enum: #d8a373;
 }
 
 :root[data-theme="light"],
@@ -65,49 +92,14 @@
     --sl-color-accent-low: #dfeae2;
     --sl-color-accent: #4a6b53;
     --sl-color-accent-high: #243629;
-    --cm-bg: #fafbf9;
-    --cm-gutter: #f0f3ee;
-
-    /* CodeMirror syntax tokens (Light) */
-    --syn-comment: #6e7b70;
-    --syn-comment-doc: #5d6a5f;
-    --syn-name: #1a211c;
-    --syn-var: #1a211c;
-    --syn-type: #2c666e;
-    --syn-tag: #4a6b53;
-    --syn-prop: #26547c;
-    --syn-attr: #6a4c93;
-    --syn-class: #2c666e;
-    --syn-label: #7a4e2d;
-    --syn-namespace: #3d5a80;
-    --syn-macro: #8c4a27;
-    --syn-literal: #8c4a27;
-    --syn-string: #2d6a4f;
-    --syn-string-doc: #40798c;
-    --syn-number: #9c4a1a;
-    --syn-bool: #8c3b4a;
-    --syn-regexp: #9c4a1a;
-    --syn-escape: #7a4e2d;
-    --syn-color: #2d6a4f;
-    --syn-url: #2b5c8f;
-    --syn-keyword: #6a3e7a;
-    --syn-keyword-atom: #8c3b4a;
-    --syn-keyword-unit: #9c4a1a;
-    --syn-keyword-mod: #6a3e7a;
-    --syn-keyword-op: #6a3e7a;
-    --syn-operator: #4a574e;
-    --syn-meta: #4a6b53;
-    --syn-meta-key: #2c666e;
-    --syn-meta-url: #2b5c8f;
-    --syn-meta-grant: #6a3e7a;
-    --syn-meta-enum: #8c4a27;
 }
 
 .zm-cm-card {
     margin: 1rem 0;
-    border: 1px solid var(--sl-color-hairline);
+    border: 1px solid #2c2f27;
     border-radius: 0.5rem;
-    background: var(--cm-bg);
+    background: #141612;
+    color: #eceae2;
     overflow: hidden;
 }
 
@@ -116,38 +108,38 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.4rem 0.75rem;
-    background: var(--sl-color-gray-6);
-    border-bottom: 1px solid var(--sl-color-hairline);
+    background: #1b1e19;
+    border-bottom: 1px solid #2c2f27;
 }
 
 .zm-cm-title {
     font-family: var(--sl-font-mono);
     font-size: 0.75rem;
-    color: var(--sl-color-gray-2);
+    color: #b6b1a3;
 }
 
 .zm-cm-copy {
     padding: 0.2rem 0.55rem;
-    border: 1px solid var(--sl-color-hairline);
+    border: 1px solid #34382e;
     border-radius: 0.3rem;
-    background: var(--sl-color-bg);
-    color: var(--sl-color-gray-2);
+    background: #141612;
+    color: #d3dacb;
     font-size: 0.72rem;
     cursor: pointer;
 }
 
 .zm-cm-copy:hover {
-    color: var(--sl-color-white);
-    border-color: var(--sl-color-accent);
+    color: #eceae2;
+    border-color: #7b8e6a;
 }
 
 /* Metablock classes from metablock-highlight.js */
 .cm-meta-delimiter { color: var(--syn-meta); font-weight: 600; }
 .cm-meta-key { color: var(--syn-meta-key); font-weight: 600; }
-.cm-meta-key-unknown { color: var(--sl-color-gray-3); }
+.cm-meta-key-unknown { color: #7f8374; }
 .cm-meta-locale { color: var(--syn-attr); }
-.cm-meta-value { color: var(--sl-color-white); }
-.cm-meta-value-strong { color: var(--sl-color-white); font-weight: 600; }
+.cm-meta-value { color: #eceae2; }
+.cm-meta-value-strong { color: #eceae2; font-weight: 600; }
 .cm-meta-url { color: var(--syn-meta-url); text-decoration: underline; }
 .cm-meta-grant { color: var(--syn-meta-grant); }
 .cm-meta-enum { color: var(--syn-meta-enum); }

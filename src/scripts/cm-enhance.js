@@ -9,8 +9,8 @@ import { createTypeHoverTooltip } from "../type-hover.js";
 
 const docsTheme = EditorView.theme({
     "&": {
-        backgroundColor: "var(--cm-bg)",
-        color: "var(--sl-color-white)",
+        backgroundColor: "#141612",
+        color: "#eceae2",
         fontFamily: "var(--sl-font-mono)",
         fontSize: "13px",
         lineHeight: "1.6",
@@ -19,16 +19,16 @@ const docsTheme = EditorView.theme({
     ".cm-content": { padding: "12px 0" },
     ".cm-line": { padding: "0 16px 0 12px" },
     ".cm-gutters": {
-        backgroundColor: "var(--cm-gutter)",
-        color: "var(--sl-color-gray-3)",
-        borderRight: "1px solid var(--sl-color-hairline)",
+        backgroundColor: "#11130f",
+        color: "#7f8374",
+        borderRight: "1px solid #2c2f27",
         paddingLeft: "4px",
         paddingRight: "4px",
         userSelect: "none",
     },
     ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "transparent" },
     "&.cm-focused": { outline: "none" },
-});
+}, { dark: true });
 
 function extractPreCode(pre) {
     const codeEl = pre.querySelector("code");
