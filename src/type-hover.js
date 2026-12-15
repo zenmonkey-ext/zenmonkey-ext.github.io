@@ -194,9 +194,9 @@ const API_DOCS = {
         docPath: "types/interfaces/zmnotificationoptions/",
     },
     GM_setClipboard: {
-        sig: "function GM_setClipboard(data: string, infoOrMimeType?: string | ZMClipboardOptions, cb?: () => void): Promise<void>",
+        sig: "function GM_setClipboard(data: string, infoOrMimeType?: string | ZMClipboardOptions, cb?: () => void): void",
         grant: "@grant GM_setClipboard",
-        desc: "Writes text or typed data to the clipboard and returns a Promise confirming success.",
+        desc: "Writes text or typed data to the clipboard and invokes onSuccess/onError/cb (no Promise returned).",
         docPath: "types/interfaces/zmclipboardoptions/",
     },
     "GM.setClipboard": {
@@ -218,9 +218,9 @@ const API_DOCS = {
         docPath: "types/interfaces/zmrequestdetails/",
     },
     GM_download: {
-        sig: "function GM_download(urlOrDetails: string | Blob | ZMDownloadDetails, name?: string): ZMDownloadHandle",
+        sig: "function GM_download(urlOrDetails: string | Blob | ZMDownloadDetails, name?: string): ZMRequestHandle",
         grant: "@grant GM_download",
-        desc: "Downloads a URL or Blob with both abort() and Promise awaiting.",
+        desc: "Downloads a URL or Blob using callbacks and returns { abort() } (use GM.download for a Promise).",
         docPath: "types/interfaces/zmdownloaddetails/",
     },
     "GM.download": {

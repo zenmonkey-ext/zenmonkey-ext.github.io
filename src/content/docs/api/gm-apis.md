@@ -159,7 +159,7 @@ GM_xmlhttpRequest({
 
 ## `GM_download`
 
-Downloads a URL or `Blob` to the user's downloads folder. Supports callbacks (`onload`, `onerror`, `onprogress`, `onabort`, `ontimeout`), `saveAs`, `conflictAction`, `.abort()`, and `await`. Also available as `GM.download`.
+Downloads a URL or `Blob` to the user's downloads folder. `GM_download` uses callbacks (`onload`, `onerror`, `onprogress`, `onabort`, `ontimeout`) and returns `{ abort() }`. `GM.download` returns a `Promise` with `.abort()`.
 
 ```js title="gm-download.user.js"
 // ==UserScript==
@@ -301,7 +301,7 @@ const commandId = GM_registerMenuCommand("Run once", () => {
 
 ## `GM_setClipboard`
 
-Writes plain text or typed data (such as `text/html`) to the clipboard and returns a Promise confirming success or failure. Accepts a MIME string or `{ type, mimetype, onSuccess, onError }`. Also available as `GM.setClipboard`.
+Writes plain text or typed data (such as `text/html`) to the clipboard. Accepts a MIME string or `{ type, mimetype, onSuccess, onError }`. `GM_setClipboard` uses callbacks and returns nothing; `GM.setClipboard` returns a `Promise` confirming success or failure.
 
 ```js title="gm-set-clipboard.user.js"
 // ==UserScript==
