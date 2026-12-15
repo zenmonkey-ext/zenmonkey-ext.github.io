@@ -107,5 +107,11 @@ function mountCodeMirrorBlocks() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", mountCodeMirrorBlocks);
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountCodeMirrorBlocks, { once: true });
+} else {
+    mountCodeMirrorBlocks();
+}
+
 document.addEventListener("astro:page-load", mountCodeMirrorBlocks);
+document.addEventListener("pageshow", mountCodeMirrorBlocks);
