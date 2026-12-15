@@ -1,0 +1,56 @@
+---
+title: Zenmonkey
+description: A clean, local-first Manifest V3 userscript manager for Firefox and Chrome.
+template: splash
+hero:
+  tagline: A clean, local-first Manifest V3 userscript manager built on browser.userScripts, with a CodeMirror 6 editor, 27+ GM / window APIs, and granular permission controls.
+  image:
+    file: ../../assets/icon-128.png
+  actions:
+    - text: Get Started
+      link: /guide/getting-started/
+      icon: right-arrow
+    - text: API Reference
+      link: /api/gm-apis/
+      variant: secondary
+    - text: Types Reference
+      link: /types/readme/
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+```js title="example.user.js"
+// ==UserScript==
+// @name         Zenmonkey Quick Example
+// @namespace    https://zenmonkey-ext.github.io/
+// @version      1.0.0
+// @description  Highlight links and persist visit count
+// @match        https://example.com/*
+// @grant        GM.getValue
+// @grant        GM.setValue
+// @grant        GM_addStyle
+// @run-at       document-end
+// ==/UserScript==
+
+GM_addStyle("a { text-decoration-thickness: 2px; }");
+
+const visits = (await GM.getValue("visits", 0)) + 1;
+await GM.setValue("visits", visits);
+console.log(`Visited ${visits} time(s)`);
+```
+
+<CardGrid stagger>
+  <Card title="MV3 UserScripts Engine" icon="rocket">
+    Runs scripts in isolated `MAIN` or `USER_SCRIPT` worlds with port-backed IPC for storage, XHR, downloads, cookies, and notifications.
+  </Card>
+  <Card title="CodeMirror 6 Editor" icon="pencil">
+    Metadata highlighting, directive linting, `GM_*` autocompletion, customizable template placeholders, and custom CSS support.
+  </Card>
+  <Card title="Granular Safety Controls" icon="approve-check">
+    Global URL Blacklist via match patterns, per-API GM permission switches, 7-day Trash retention, JSON backup/restore, and optional local logs.
+  </Card>
+  <Card title="TypeScript Types & Hover" icon="document">
+    Hover any `GM_*`, `GM.*`, `window.*`, or `@directive` token inside code blocks above for inline TypeScript signatures linked straight to `/types/`.
+  </Card>
+</CardGrid>

@@ -1,0 +1,192 @@
+/* Zenmonkey Moss Palette for Astro Starlight */
+:root,
+::backdrop {
+    --sl-color-accent-low: #1b281f;
+    --sl-color-accent: #7ea789;
+    --sl-color-accent-high: #cde0d2;
+    --cm-bg: #141915;
+    --cm-gutter: #111512;
+
+    /* CodeMirror syntax tokens (Dark) */
+    --syn-comment: #768579;
+    --syn-comment-doc: #87978a;
+    --syn-name: #ecf1ed;
+    --syn-var: #ecf1ed;
+    --syn-type: #7ec4cf;
+    --syn-tag: #8ec09a;
+    --syn-prop: #8ab4f8;
+    --syn-attr: #c792ea;
+    --syn-class: #7ec4cf;
+    --syn-label: #f0b67f;
+    --syn-namespace: #82aaff;
+    --syn-macro: #f78c6c;
+    --syn-literal: #f78c6c;
+    --syn-string: #98c379;
+    --syn-string-doc: #80cbc4;
+    --syn-number: #f09a65;
+    --syn-bool: #e06c75;
+    --syn-regexp: #f09a65;
+    --syn-escape: #e5c07b;
+    --syn-color: #98c379;
+    --syn-url: #82aaff;
+    --syn-keyword: #c792ea;
+    --syn-keyword-atom: #e06c75;
+    --syn-keyword-unit: #f09a65;
+    --syn-keyword-mod: #c792ea;
+    --syn-keyword-op: #c792ea;
+    --syn-operator: #adb9b0;
+    --syn-meta: #8ec09a;
+    --syn-meta-key: #7ec4cf;
+    --syn-meta-url: #82aaff;
+    --syn-meta-grant: #c792ea;
+    --syn-meta-enum: #f09a65;
+}
+
+:root[data-theme="light"],
+[data-theme="light"] ::backdrop {
+    --sl-color-accent-low: #dfeae2;
+    --sl-color-accent: #4a6b53;
+    --sl-color-accent-high: #243629;
+    --cm-bg: #fafbf9;
+    --cm-gutter: #f0f3ee;
+
+    /* CodeMirror syntax tokens (Light) */
+    --syn-comment: #6e7b70;
+    --syn-comment-doc: #5d6a5f;
+    --syn-name: #1a211c;
+    --syn-var: #1a211c;
+    --syn-type: #2c666e;
+    --syn-tag: #4a6b53;
+    --syn-prop: #26547c;
+    --syn-attr: #6a4c93;
+    --syn-class: #2c666e;
+    --syn-label: #7a4e2d;
+    --syn-namespace: #3d5a80;
+    --syn-macro: #8c4a27;
+    --syn-literal: #8c4a27;
+    --syn-string: #2d6a4f;
+    --syn-string-doc: #40798c;
+    --syn-number: #9c4a1a;
+    --syn-bool: #8c3b4a;
+    --syn-regexp: #9c4a1a;
+    --syn-escape: #7a4e2d;
+    --syn-color: #2d6a4f;
+    --syn-url: #2b5c8f;
+    --syn-keyword: #6a3e7a;
+    --syn-keyword-atom: #8c3b4a;
+    --syn-keyword-unit: #9c4a1a;
+    --syn-keyword-mod: #6a3e7a;
+    --syn-keyword-op: #6a3e7a;
+    --syn-operator: #4a574e;
+    --syn-meta: #4a6b53;
+    --syn-meta-key: #2c666e;
+    --syn-meta-url: #2b5c8f;
+    --syn-meta-grant: #6a3e7a;
+    --syn-meta-enum: #8c4a27;
+}
+
+.zm-cm-card {
+    margin: 1rem 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--cm-bg);
+    overflow: hidden;
+}
+
+.zm-cm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.75rem;
+    background: var(--sl-color-gray-6);
+    border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.zm-cm-title {
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-2);
+}
+
+.zm-cm-copy {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.3rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.zm-cm-copy:hover {
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-accent);
+}
+
+/* Metablock classes from metablock-highlight.js */
+.cm-meta-delimiter { color: var(--syn-meta); font-weight: 600; }
+.cm-meta-key { color: var(--syn-meta-key); font-weight: 600; }
+.cm-meta-key-unknown { color: var(--sl-color-gray-3); }
+.cm-meta-locale { color: var(--syn-attr); }
+.cm-meta-value { color: var(--sl-color-white); }
+.cm-meta-value-strong { color: var(--sl-color-white); font-weight: 600; }
+.cm-meta-url { color: var(--syn-meta-url); text-decoration: underline; }
+.cm-meta-grant { color: var(--syn-meta-grant); }
+.cm-meta-enum { color: var(--syn-meta-enum); }
+.cm-meta-number { color: var(--syn-number); }
+
+/* Hover type tooltip */
+.cm-tooltip {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.cm-type-tooltip {
+    max-width: 440px;
+    padding: 10px 12px;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 8px;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    font-family: var(--sl-font);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.cm-type-sig {
+    margin: 0 0 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 5px;
+    background: var(--sl-color-gray-6);
+    font-family: var(--sl-font-mono);
+    font-size: 11.5px;
+    color: var(--sl-color-white);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.cm-type-grant {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    font-family: var(--sl-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cm-type-desc {
+    margin: 0 0 6px;
+    color: var(--sl-color-gray-2);
+}
+
+.cm-type-link {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sl-color-accent);
+}

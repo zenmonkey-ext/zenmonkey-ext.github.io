@@ -10,13 +10,13 @@
   },
   "license": "GPL-3.0",
   "scripts": {
-    "build:bundle": "node scripts/build.mjs",
-    "build:types": "typedoc",
-    "build": "npm run build:bundle && npm run build:types",
-    "dev": "npm run build && http-server . -p 4173 -c-1 -o",
-    "serve": "http-server . -p 4173 -c-1"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devDependencies": {
+    "@astrojs/starlight": "^0.38.3",
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/language": "^6.13.1",
@@ -24,9 +24,9 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.2",
     "@lezer/highlight": "^1.2.5",
-    "esbuild": "^0.25.0",
-    "http-server": "^14.1.1",
-    "typedoc": "^0.27.9",
-    "typescript": "^5.8.2"
+    "astro": "^6.0.0",
+    "starlight-typedoc": "^0.23.3",
+    "typedoc": "^0.28.20",
+    "typescript": "^5.9.3"
   }
 }
