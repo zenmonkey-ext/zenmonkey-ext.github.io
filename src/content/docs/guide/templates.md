@@ -11,10 +11,10 @@ You can edit the starter template in **Dashboard → Settings → Default Script
 | :--- | :--- | :--- |
 | `{{name}}` | Active tab hostname. | `New Script` |
 | `{{url}}` | Full URL of the active tab. | `*://*/*` |
-| `{{host}}` | Hostname (for example `github.com`). | `""` |
-| `{{origin}}` | Origin (for example `https://github.com`). | `""` |
-| `{{title}}` | Title of the active tab. | `""` |
-| `{{favicon}}` | Tab favicon encoded as a base64 data URL. | `""` |
+| `{{host}}` | Hostname (for example `github.com`). | - |
+| `{{origin}}` | Origin (for example `https://github.com`). | - |
+| `{{title}}` | Title of the active tab. | - |
+| `{{favicon}}` | Tab favicon encoded as a base64 data URL. | - |
 | `{{date}}` | Current date formatted as `YYYY-MM-DD`. | None |
 | `{{date:format}}` | Custom date/time using `YYYY`, `MM`, `DD`, `HH`, `mm`, `ss`. | None |
 
