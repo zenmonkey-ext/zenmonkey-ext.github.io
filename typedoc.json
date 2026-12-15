@@ -1,0 +1,18 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["./src/types/index.d.ts"],
+  "tsconfig": "./src/types/tsconfig.json",
+  "out": "./types",
+  "name": "Zenmonkey Types",
+  "readme": "none",
+  "navigationLinks": {
+    "Docs": "../index.html",
+    "Guide": "../guide/getting-started.html",
+    "APIs": "../api/gm-apis.html",
+    "GitHub": "https://github.com/zenmonkey-ext/zenmonkey"
+  },
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "hideGenerator": false,
+  "sort": ["source-order"]
+}
