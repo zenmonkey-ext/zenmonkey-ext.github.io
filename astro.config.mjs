@@ -21,6 +21,9 @@ export default defineConfig({
                     entryPoints: ["./src/types/index.d.ts"],
                     tsconfig: "./src/types/tsconfig.json",
                     output: "types",
+                    typeDoc: {
+                        plugin: ["./src/typedoc-interface-summary.mjs"],
+                    },
                     sidebar: {
                         label: "Types Reference",
                         collapsed: false,

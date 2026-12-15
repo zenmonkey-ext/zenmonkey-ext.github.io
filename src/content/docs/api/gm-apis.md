@@ -7,6 +7,8 @@ Declare required APIs with `@grant`. Legacy `GM_*` functions never return a `Pro
 
 ## `GM_info`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">const GM_info: <a href="/types/interfaces/zminfo/">ZMInfo</a></code></div>
+
 Available even with `@grant none` unless disabled in Settings. Also available as `GM.info`.
 
 | Property | Type | Description |
@@ -40,6 +42,8 @@ console.log("Matched rules:", script.matches);
 
 ## `GM_log`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_log(...args: unknown[]): void</code></div>
+
 Prints arguments to the browser console and forwards them to the Zenmonkey **Logs** tab when logging is enabled. Also available as `GM.log` (returns `Promise<void>`).
 
 | Parameter | Type | Description |
@@ -58,6 +62,8 @@ GM_log("Viewport:", { width: innerWidth, height: innerHeight });
 ```
 
 ## `GM_getValue` / `GM_getValues`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_getValue&lt;T&gt;(key: string, defaultValue?: T): T</code></div>
 
 Reads one or more persisted values from the script's store. Also available as `GM.getValue` and `GM.getValues` (return `Promise`).
 
@@ -81,6 +87,8 @@ console.log(theme, prefs);
 
 ## `GM_setValue` / `GM_setValues`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_setValue(key: string, value: unknown): void</code></div>
+
 Saves one or more JSON-serializable values to the script's store. Changes sync across open tabs. Also available as `GM.setValue` and `GM.setValues` (return `Promise<void>`).
 
 | Function | Parameters | Description |
@@ -101,6 +109,8 @@ await GM.setValues({ count: 2, enabled: true });
 ```
 
 ## `GM_deleteValue` / `GM_deleteValues`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_deleteValue(key: string): void</code></div>
 
 Removes one or more keys from the script's store. Also available as `GM.deleteValue` and `GM.deleteValues` (return `Promise<void>`).
 
@@ -123,6 +133,8 @@ await GM.deleteValues(["cacheA", "cacheB"]);
 
 ## `GM_listValues`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_listValues(): string[]</code></div>
+
 Returns `string[]` containing every key saved for the script. Also available as `GM.listValues` (returns `Promise<string[]>`).
 
 ```js title="gm-list-values.user.js"
@@ -137,6 +149,8 @@ console.log("Stored keys:", keys);
 ```
 
 ## `GM_addValueChangeListener`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_addValueChangeListener&lt;T&gt;(key: string, callback: <a href="/types/type-aliases/zmvaluechangecallback/">ZMValueChangeCallback</a>&lt;T&gt;): string</code></div>
 
 Subscribes to changes on a key and returns a listener ID string. Also available as `GM.addValueChangeListener` (returns `Promise<string>`).
 
@@ -161,6 +175,8 @@ const id = GM_addValueChangeListener("theme", (name, oldVal, newVal, remote) => 
 
 ## `GM_removeValueChangeListener`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_removeValueChangeListener(listenerId: string): void</code></div>
+
 Stops a listener created by `GM_addValueChangeListener`. Also available as `GM.removeValueChangeListener` (returns `Promise<void>`).
 
 | Parameter | Type | Description |
@@ -182,6 +198,8 @@ const listenerId = GM_addValueChangeListener("count", (_name, _old, next) => {
 ```
 
 ## `GM_xmlhttpRequest`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_xmlhttpRequest&lt;T&gt;(details: <a href="/types/interfaces/zmrequestdetails/">ZMRequestDetails</a>&lt;T&gt;): <a href="/types/interfaces/zmrequesthandle/">ZMRequestHandle</a></code></div>
 
 Makes cross-origin HTTP requests bypassing page CORS. Returns `{ abort() }`. Also available as `GM.xmlHttpRequest`.
 
@@ -254,6 +272,8 @@ const req = GM_xmlhttpRequest({
 
 ## `GM_download`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_download(urlOrDetails: string | Blob | <a href="/types/interfaces/zmdownloaddetails/">ZMDownloadDetails</a>, name?: string): <a href="/types/interfaces/zmrequesthandle/">ZMRequestHandle</a></code></div>
+
 Downloads a URL or `Blob` to the user's downloads folder. `GM_download(url, name)` or `GM_download(details)` uses callbacks and returns `{ abort() }`. `GM.download(...)` returns a `Promise` with `.abort()`.
 
 ### Options (`details`)
@@ -305,6 +325,8 @@ await GM.download({ url: blob, name: "export.json", conflictAction: "overwrite" 
 
 ## `GM_addStyle`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_addStyle(css: string, options?: <a href="/types/interfaces/zmstyleoptions/">ZMStyleOptions</a>): <a href="/types/interfaces/zmstylehandle/">ZMStyleHandle</a></code></div>
+
 Injects CSS into the page and returns `{ remove() }`. Also available as `GM.addStyle` (returns `Promise<{ remove() }>`).
 
 | Parameter | Type | Default | Description |
@@ -329,6 +351,8 @@ setTimeout(() => sheet.remove(), 10000);
 
 ## `GM_addElement`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_addElement(parentOrTag, tagOrAttributes?, attributes?): HTMLElement</code></div>
+
 Creates and appends a DOM element even on pages with strict CSP rules. Returns the created `HTMLElement`. Also available as `GM.addElement` (returns `Promise<HTMLElement>`).
 
 | Signature | Description |
@@ -349,6 +373,8 @@ GM_addElement(document.body, "div", { class: "zm-banner", textContent: "Zenmonke
 ```
 
 ## `GM_openInTab`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_openInTab(url: string, options?: <a href="/types/interfaces/zmopenintaboptions/">ZMOpenInTabOptions</a> | boolean): <a href="/types/interfaces/zmopenedtab/">ZMOpenedTab</a></code></div>
 
 Opens a URL in a new tab and returns `{ closed, close(), onclose }`. Also available as `GM.openInTab` (returns `Promise<ZMOpenedTab>`).
 
@@ -373,6 +399,8 @@ tab.onclose = () => console.log("Tab closed");
 ```
 
 ## `GM_notification`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_notification(textOrOptions: string | <a href="/types/interfaces/zmnotificationoptions/">ZMNotificationOptions</a>, title?, image?, onclick?): { remove(): void }</code></div>
 
 Shows a desktop notification and returns `{ remove() }`. Accepts `(text, title?, image?, onclick?)` or an options object. Also available as `GM.notification`.
 
@@ -404,6 +432,8 @@ GM_notification({
 ```
 
 ## `GM_cookie`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">const GM_cookie: <a href="/types/interfaces/zmcookienamespace/">ZMCookieNamespace</a></code></div>
 
 Provides `GM_cookie.list`, `GM_cookie.set`, and `GM_cookie.delete` (and `GM.cookie.*`). Access to `httpOnly` cookies requires turning on **Allow `httpOnly` cookies** in Settings.
 
@@ -463,6 +493,8 @@ await GM.cookie.delete({ name: "zm_pref", url: location.href });
 
 ## `GM_registerMenuCommand`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_registerMenuCommand(title: string, onClick?, options?: <a href="/types/interfaces/zmmenucommandoptions/">ZMMenuCommandOptions</a>): string</code></div>
+
 Adds a clickable item to the Zenmonkey popup menu for the current tab and returns its `id` string. Calling it again with the same `options.id` updates the item in place (keeping its position and preserving the previous `onClick` callback if omitted). Also available as `GM.registerMenuCommand` (returns `Promise<string>`).
 
 | Parameter / Option | Type | Default | Description |
@@ -497,6 +529,8 @@ render();
 
 ## `GM_unregisterMenuCommand`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_unregisterMenuCommand(idOrTitle: string): void</code></div>
+
 Removes a popup menu command by ID or caption. Also available as `GM.unregisterMenuCommand` (returns `Promise<void>`).
 
 | Parameter | Type | Description |
@@ -518,6 +552,8 @@ const commandId = GM_registerMenuCommand("Run once", () => {
 ```
 
 ## `GM_setClipboard`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_setClipboard(data: string, infoOrMimeType?: string | <a href="/types/interfaces/zmclipboardoptions/">ZMClipboardOptions</a>, cb?): void</code></div>
 
 Writes plain text or typed data (such as `text/html`) to the clipboard. `GM_setClipboard` uses callbacks and returns nothing; `GM.setClipboard` returns `Promise<void>`.
 
@@ -551,6 +587,8 @@ await GM.setClipboard("<strong>Hello</strong>", "text/html");
 
 ## `GM_getResourceText`
 
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_getResourceText(name: string): string</code></div>
+
 Reads a preloaded `@resource name url` file as decoded UTF-8 text. Also available as `GM.getResourceText` (returns `Promise<string>`).
 
 | Parameter | Type | Description |
@@ -571,6 +609,8 @@ GM_addStyle(css);
 ```
 
 ## `GM_getResourceURL`
+
+<div class="zm-api-meta"><span class="zm-since-badge">Since v1.0.0</span><code class="zm-api-sig">GM_getResourceURL(name: string, isBlobUrl?: boolean): string</code></div>
 
 Returns a data URL or blob URL for a preloaded `@resource name url` file. Also available as `GM.getResourceURL` (returns `Promise<string>`).
 
