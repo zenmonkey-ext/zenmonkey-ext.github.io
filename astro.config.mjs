@@ -16,9 +16,6 @@ export default defineConfig({
                 { icon: "github", label: "GitHub", href: "https://github.com/zenmonkey-ext/zenmonkey" },
             ],
             customCss: ["./src/styles/custom.css"],
-            components: {
-                Head: "./src/components/Head.astro",
-            },
             plugins: [
                 starlightTypeDoc({
                     entryPoints: ["./src/types/index.d.ts"],

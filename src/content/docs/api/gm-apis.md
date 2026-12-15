@@ -3,7 +3,7 @@ title: GM_* & GM.* APIs
 description: Complete parameter, option, return value, and example reference for every GM_* and GM.* API in Zenmonkey.
 ---
 
-Declare required APIs with `@grant`. Legacy `GM_*` functions never return a `Promise` and use callbacks when asynchronous. Promise-based equivalents live on `GM.*` (grant individual `GM.<name>` methods or `@grant GM` for the full namespace). Hover over any API name inside the code blocks for its signature and link to [`/types/`](/types/readme/).
+Declare required APIs with `@grant`. Legacy `GM_*` functions never return a `Promise` and use callbacks when asynchronous. Promise-based equivalents live on `GM.*` (grant individual `GM.<name>` methods or `@grant GM` for the full namespace). See [`/types/`](/types/readme/) for full TypeScript signatures.
 
 ## `GM_info`
 
